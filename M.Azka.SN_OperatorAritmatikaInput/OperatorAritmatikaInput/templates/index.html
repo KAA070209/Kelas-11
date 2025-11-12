@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operator Aritmatika</title>
+</head>
+<body>
+    <h1>Form Perhitungan</h1>
+    <form action="/" method="post">
+        <label>Nilai 1:</label>
+        <input type="number" name="AzkaNilai1" step="any" required>
+        <br><br>
+        <label>Nilai 2:</label>
+        <input type="number" name="AzkaNilai2" step="any" required>
+        <br><br>
+        <button type="submit">Hitung</button>
+    </form>
+
+    {% if Azka1 is not none %}
+        <hr>
+        <h2>Operator Aritmatika:</h2>
+        <p>Nilai 1 = {{AzkaNilai1}}</p>
+        <p>Nilai 2 = {{AzkaNilai2}}</p> <br>
+        <p>Nilai Pertambahan = {{ Azka1 }}</p>
+        <p>Nilai Perkurangan = {{ Azka2 }}</p>        
+        <p>Nilai Permbagian = {{ Azka3 }}</p>
+        <p>Nilai Perkalian = {{ Azka4 }}</p>
+
+        <h2>Operator Perbandingan</h2>
+        <p>Nilai 1 = {{AzkaNilai1}}</p>
+        <p>Nilai 2 = {{AzkaNilai2}}</p> <br>
+        <p>Nilai Sama Dengan = {{Azka5}}</p>
+        <p>Nilai Lebih Besar = {{Azka6}}</p>
+        <p>Nilai Lebih Kecil = {{Azka7}}</p>
+        <p>Nilai Lebih Kecil Sama Dengan = {{Azka8}}</p>
+        <p>Nilai Lenih Besar Sama Dengan = {{Azka9}}</p>
+
+    {% endif %}
+</body>
+</html>

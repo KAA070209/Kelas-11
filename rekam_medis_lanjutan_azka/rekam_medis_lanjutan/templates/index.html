@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="{{url_for ('proses')}}" method="post">
+        <h1>Form Data Medis</h1>
+        <table>
+            <tr>
+                <td>Nama Pasien</td>
+                <td>: <input type="text" name="AzkaPasien" id="" required></td>
+            </tr>
+            <tr>
+                <td>Umur</td>
+                <td>: <input type="number" name="AzkaUmur" id="" required></td>
+            </tr>
+            <tr>
+                <td>Jenis Kelamin</td>
+                <td>: 
+                    <select name="AzkaJenis" id="" required>
+                        <option value="">-- Pilih Jenis Kelamin--</option>
+                        <option value="Laki-Laki">Laki-Laki</option>
+                        <option value="Perempuan">Perempuan</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>Poli</td>
+                <td>: 
+                    <select name="AzkaPoli" id="" required>
+                        <option value="">-- Pilih Poli --</option>
+                        <option value="Umum">Poli Umum</option>
+                        <option value="Gigi">Poli Gigi</option>
+                        <option value="Anak">Poli Anak</option>
+                        <option value="Bedah">Poli Bedah</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>Tingkat Keparahan</td>
+                <td>
+                    :
+                    <select name="AzkaTingkat" id="" required>
+                        <option value="">-- Pilih Tingkat Keparahan--</option>
+                        <option value="Berat">Berat</option>
+                        <option value="Sedang">Sedang</option>
+                        <option value="Ringan">Ringan</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>Riwayat Penyakit Serius</td>
+                <td>
+                    :
+                    <select name="AzkaRiwayat" id="" required>
+                        <option value="">-- Pilih Riwayat--</option>
+                        <option value="Iya">Iya</option>
+                        <option value="Tidak">Tidak</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>Keluhan</td>
+                <td>: <input type="text" name="AzkaKeluhan" id="" required></td>
+            </tr>
+        </table>
+        <button type="submit">Kirim</button>
+    </form>
+    <br>
+    {% if AzkaPasien %}
+    <hr>
+    <h1>Data Medis</h1>
+        <table>
+        <tr>
+            <td>Nama Pasien</td>
+            <td>: {{AzkaPasien}}</td>
+        </tr>
+        <tr>
+            <td>Umur</td>
+            <td>: {{AzkaUmur}}</td>
+        </tr>
+        <tr>
+            <td>Jenis Kelamin</td>
+            <td>: {{AzkaJenis}}</td>
+        </tr>
+        <tr>
+            <td>Poli</td>
+            <td>: {{AzkaPoli}}</td>
+        </tr>
+        <tr>
+            <td>Tingkat Keparahan</td>
+            <td>: {{AzkaTingkat}}</td>
+        </tr>
+        <tr>
+            <td>Riwayat Penyakit Serius</td>
+            <td>: {{AzkaRiwayat}}</td>
+        </tr>
+        <tr>
+            <td>Dokter</td>
+            <td>: {{AzkaDokter}}</td>
+        </tr>
+        <tr>
+            <td>Tarif</td>
+            <td>: Rp {{"{:,}".format(AzkaHarga)}}</td>
+        </tr>
+        <tr>
+            <td>Keluhan</td>
+            <td>: {{AzkaKeluhan}}</td>
+        </tr>
+    </table>
+    {% endif %}
+</body>
+</html>

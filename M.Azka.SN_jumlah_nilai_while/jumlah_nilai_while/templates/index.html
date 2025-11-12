@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>document</title>
+    <style>
+        body {font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px;}
+        .container {background: #fff; padding: 20px; max-width: 400px; margin: auto;
+                    border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1);}
+        input[type=number] {width: 100%; padding: 8px; margin-top: 10px;}
+        button {margin-top: 10px; padding: 10px; width: 100%; background: #4CAF50;
+                color: white; border: none; border-radius: 5px; cursor: pointer;}
+        button:hover {background: #45a049;}
+        p, h3 {text-align:center;}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2 align="center">Masukkan Angka (0 untuk berhenti)</h2>
+
+    <form method="POST">
+        <label for="angka">Angka:</label>
+        <input type="number" name="Azka_angka" id="Azka_angka" required>
+        <input type="hidden" name="Azka_total" value="{{ Azka_total }}">
+        <input type="hidden" name="Azka_daftar" value="{{ Azka_daftar }}">
+        <button type="submit">Kirim</button>
+    </form>
+
+    {% if Azka_pesan %}
+        {{ Azka_pesan | safe }}
+    {% elif Azka_daftar %}
+        <p>Angka yang sudah dimasukkan:</p>
+        <ul>
+            {% for x in Azka_daftar.split(',') if x %}
+                <li>{{ x }}</li>
+            {% endfor %}
+        </ul>
+        <p>Total sementara: {{ Azka_total }}</p>
+    {% endif %}
+</div>
+</body>
+</html>

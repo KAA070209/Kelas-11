@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuaca & Suhu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 40px;
+    }
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px;
+      flex-wrap: wrap;
+      animation: fadeIn 1.5s ease-in;
+    }
+    form, .results {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      min-width: 250px;
+    }
+    table td {
+      padding: 5px 10px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 15px;
+      background: dodgerblue;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: royalblue;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <form action="/" method="post">
+      <h3>Masukkan Data</h3>
+      <table>
+        <tr>
+          <td>Cuaca</td>
+          <td>
+             <select name="AzkaCuaca" id="">
+                <option value="Hujan">Hujan</option>
+                <option value="Cerah">Cerah</option>
+             </select>
+          </td>
+        </tr>
+        <tr>
+          <td>Suhu</td>
+          <td>: <input type="number" name="AzkaSuhu" required></td>
+        </tr>
+      </table>
+      <button type="submit">Kirim</button>
+    </form>
+
+    <div class="results">
+      <h3>Hasil</h3>
+      <table>
+        <tr>
+          <td>Cuaca</td>
+          <td>: {{ AzkaCuaca }}</td>
+        </tr>
+        <tr>
+          <td>Suhu</td>
+          <td>: {{ AzkaSuhu }}</td>
+        </tr>
+        <tr>
+          <td>Keterangan</td>
+          <td>: {{ AzkaSaran }}</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

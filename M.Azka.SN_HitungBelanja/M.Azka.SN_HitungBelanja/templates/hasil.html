@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+                body {
+      font-family: 'Courier New', Courier, monospace;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      margin: 0;
+      padding: 20px;
+    }
+    .total{
+        font-weight: bold;
+        font-size: 15px;
+        margin-top: 10px;
+    }
+    .receipt {
+      background: white;
+      width: 450px;
+      margin: auto;
+      padding: 20px;
+      border: 1px dashed #000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 13px;
+      color: #444;
+    }
+
+    .receipt h2, .receipt h3 {
+      text-align: center;
+      margin: 5px 0;
+    }
+    .line {
+      border-top: 1px dashed #000;
+      margin: 10px 0;
+    }
+    .receipt td {
+      font-size: 13px;
+      margin: 4px 0;
+      white-space: pre-wrap;
+    }
+
+    .info p {
+      font-size: 14px;
+      margin: 4px 0;
+      display: flex;
+      justify-content: space-between;
+    }
+    .info p span{
+        text-align: left;
+    }
+    </style>
+</head>
+<body>
+    <div class="receipt" id="struk">
+        <div class="line"></div>
+        <h2>Hasil Pemesanan</h2>
+        <div class="line"></div>
+        <div class="info">
+            <table>
+                <tr>
+                    <td>Nama Pelanggan</td>
+                    <td>: {{AzkaPelanggan}}</td>
+                </tr>
+                <tr>
+                    <td>Nama Barang</td>
+                    <td>: {{AzkaBarang}}</td>
+                </tr>
+                <tr>
+                    <td>Jumlah Barang</td>
+                    <td>: {{AzkaJumlah}} pcs</td>
+                </tr>
+                <tr>
+                  <td>Harga Barang</td>
+                  <td>: Rp.{{"{:,}".format(AzkaHarga)}},-</td>
+                </tr>
+                <tr>
+                    <td>Status Keanggotaan</td>
+                    <td>: {{AzkaStatus}}</td>
+                </tr>
+                <tr>
+                    <td>Metode Pembayaran</td>
+                    <td>: {{AzkaMetode}}</td>
+                </tr>
+                <tr>
+                    <td>Biaya Admin</td>
+                    <td>: Rp.{{"{:,}".format(AzkaAdmin)}},-</td>
+                </tr>
+                <tr>
+                    <td>Harga Sebelum Diskon</td>
+                    <td>: Rp.{{"{:,}".format(AzkaTotalBarang)}},-</td>
+                </tr>
+                <tr>
+                    <td>Diskon</td>
+                    <td>: Rp.{{"{:,}".format(AzkaDiskon)}},-</td>
+                </tr>
+                <tr>
+                    <td>Vocher</td>
+                    <td>: {{AzkaVocher}}</td>
+                </tr>
+            </table>
+            <div class="line"></div>       
+            <p class="total">Total Bayar :<span>Rp.{{"{:,}".format(AzkaTotalBelanja)}}</span></p>
+            <div class="line"></div>
+            <div class="footer">
+                Terimakasi atas kunjungan anda! <br>
+            </div>
+      </div>
+    </div>
+</body>
+</html>

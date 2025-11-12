@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #e0eafc, #cfdef3);
+            padding: 30px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        table {
+            width: 100%;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        td {
+            padding: 8px;
+        }
+        td:first-child {
+            font-weight: bold;
+            width: 50%;
+        }
+
+        .btn-back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+        }
+        .btn-back a {
+            background: #2980b9;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .btn-back a:hover {
+            background: #1f6391;
+        }
+        * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(to bottom right, #dce3ec, #f4f7fa);
+      animation: fadeIn 1s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 30px;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    #container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 30px;
+      flex-wrap: wrap;
+      animation: fadeIn 1.5s ease-in;
+    }
+
+    form {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 600px;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    form:hover, .results:hover {
+      transform: scale(1.01);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    input[type="text"], input[type="number"],select {
+      width: 95%;
+      padding: 5px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      transition: border-color 0.3s;
+    }
+
+
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #3498db;
+      text-align: center;
+      color: white;
+      border: none;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+      transform: scale(1.03);
+    }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <form action="{{url_for ('proses')}}" method="post">
+            <h1>Form Penentuan Paket Internet</h1>
+            <table>
+                <tr>
+                    <td>Nama Pelanggan</td>
+                    <td>: <input type="text" name="AzkaPelanggan" id=""></td>
+                </tr>
+                <tr>
+                    <td>Kecepatan Paket</td>
+                    <td>: <input type="number" name="AzkaPaket" id="" placeholder="Mbps"required></td>
+                </tr>
+                <tr>
+                    <td>Kouta Bulanan</td>
+                    <td>: <input type="number" name="AzkaKouta" id="" placeholder="GB"required></td>
+                </tr>
+                <tr>
+                    <td>Lama Langganan</td>
+                    <td>: <input type="number" name="AzkaLangganan" id=""required></td>
+                </tr>
+                <tr>
+                    <td>Pembayaran Tepat Waktu?</td>
+                    <td>
+                        :
+                        <select name="AzkaWaktu" id="" required>
+                            <option value="">-- Pilih --</option>
+                            <option value="Ya">Ya</option>
+                            <option value="Tidak">Tidak</option>
+                        </select>
+                    </td>
+                </tr>
+            </table>
+            <button type="submit">Kirim</button>
+        </form>
+    </div>
+    {% if AzkaPelanggan %}
+    <div class="body">
+        <div class="container">
+            <h1>Hasil</h1>
+            <table>
+                <tr>
+                    <td>Nama Pelanggan</td>
+                    <td>: {{AzkaPelanggan}}</td>
+                </tr>
+                <tr>
+                    <td>Kategori Paket</td>
+                    <td>: {{AzkaKategori}}</td>
+                </tr>
+                <tr>
+                    <td>Harga Paket</td>
+                    <td>: {{"{:,}".format(AzkaHarga)}}</td>
+                </tr>
+                <tr>
+                    <td>Diskon Total</td>
+                    <td>: {{"{:,}".format(AzkaDiskon)}}</td>
+                </tr>
+                <tr>
+                    <td>Total Bayar</td>
+                    <td>: {{"{:,}".format(AzkaTotal)}}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+</body>
+</html>

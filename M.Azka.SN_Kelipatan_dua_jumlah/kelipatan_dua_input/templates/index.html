@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        input[type="number"] {
+            padding: 8px;
+            width: 150px;
+            margin-right: 10px;
+        }
+        button {
+            padding: 8px 16px;
+        }
+        .result {
+            margin-top: 20px;
+        }
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        li {
+            padding: 4px 0;
+        }
+    </style>
+</head>
+<body>
+    <form method="POST" action="{{ url_for('index') }}">
+        <label for="AzkaAwal">Angka Awal:</label>
+        <input type="number" id="AzkaAwal" name="AzkaAwal" required>
+        <label for="Azkaawal">Angka Akhir:</label>
+        <input type="number" id="Azkaakhir" name="Azkaakhir" required>
+        <button type="submit">Check</button>
+    </form>
+
+    {% if Azkacek %}
+    <div class="result">
+        <h2>Hasil:</h2>
+        <ul>
+            {% for item in Azkacek %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+        <p>total semuanya adalah {{AzkaJumlah}}</p>
+    </div>
+    {% endif %}
+</body>
+</html>

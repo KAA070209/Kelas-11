@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Azka Saadi Nabhan</title>
+  <style>
+    body { font-family: Arial, sans-serif; 
+      text-align: center; 
+      padding: 50px; 
+      background: #f0f0f0; 
+    }
+    input, button { 
+      padding: 10px; 
+      font-size: 16px; 
+      margin: 5px; 
+    }
+    h1 { font-size: 70px; 
+      color: darkblue; 
+    }
+  </style>
+  {% if azka_detik is not none and azka_detik > 0 and not azka_stopped %}
+    <meta http-equiv="refresh" content="1;url=/?detik={{ azka_detik-1 }}&stopped={{ azka_stopped }}">
+  {% endif %}
+</head>
+<body>
+  <h1>⏳ Timer Hitung Mundur</h1>
+  <form method="post">
+    <input type="number" name="detik" placeholder="Masukkan detik" required>
+    <button type="submit">Mulai</button>
+  </form>
+
+  {% if azka_detik is not none %}
+    {% if azka_stopped %}
+      <h1>{{ azka_detik }}</h1>
+      <h2>Timer Dihentikan</h2>
+      <form method="get" action="/">
+        <input type="hidden" name="detik" value="{{ azka_detik }}">
+        <button type="submit">Lanjut</button>
+      </form>
+    {% elif azka_detik > 0 %}
+      <h1>{{ azka_detik }}</h1>
+      <form method="get" action="/">
+        <input type="hidden" name="detik" value="{{ azka_detik }}">
+        <input type="hidden" name="stopped" value="true">
+        <button type="submit" style="background:red; color:white;">Stop</button>
+      </form>
+    {% else %}
+      <h1>⏰ Waktu Habis!</h1>
+    {% endif %}
+  {% endif %}
+</body>
+</html>

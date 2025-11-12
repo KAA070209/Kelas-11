@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>document</title>
+</head>
+<body>
+    <div class="container">
+    <h2>Input Nilai </h2>
+    <form action="/proses" method="post">
+        <input type="number" placeholder="Jumlah Nilai" name="AzkaAngka" required>
+        <input type="submit" value="Submit">
+    </form>
+
+    {% if AzkaAngka %}
+    <form action="/rata" method="post">
+        <input type="hidden" name="AzkaAngka" value="{{AzkaAngka}}" required>
+    <table>
+    <tr>
+        <td>Input Nilai</td>
+    </tr>
+    {%for AzkaJumlah in range(1, AzkaAngka+1)%}
+    <tr>
+        <td><input type="number" placeholder="Nilai{{AzkaJumlah}}" name="AzkaNilai{{AzkaJumlah}}" required></td> 
+    </tr>
+    {%endfor%}
+    </table>
+    <input type="submit" value="Hitung">
+    </form>
+    {% if AzkaRata %}
+    <table>
+    <tr>
+        <td>Nilai Rata-Rata</td>
+        <td>{{AzkaRata}}</td>
+    </tr>
+    {%endif%}
+    {% endif %}
+    
+</body>
+</html>

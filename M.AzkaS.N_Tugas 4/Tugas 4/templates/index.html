@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Aplikasi Rata-rata Nilai</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      margin: 40px;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      width: 420px;
+    }
+    h2 {
+      color: #222;
+    }
+    input, button {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0 12px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .kelas {
+      margin-top: 20px;
+      background: #e9ecef;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    table {
+      border-collapse: collapse;
+      margin-top: 10px;
+      width: 100%;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 6px;
+      text-align: left;
+    }
+    th {
+      background: #ddd;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Aplikasi Hitung Rata-rata Nilai</h2>
+
+{% if page == 'home_Azka' %}
+<form method="POST" action="/">
+  <label>Jumlah Kelas:</label>
+  <input type="number" name="jumlah_kelas_Azka" min="1" required>
+
+  <label>Jumlah Siswa per Kelas:</label>
+  <input type="number" name="jumlah_siswa_Azka" min="1" required>
+
+  <button type="submit">Lanjutkan</button>
+</form>
+{% endif %}
+
+{% if page == 'input_Azka' %}
+<form method="POST" action="{{ url_for('hasil') }}">
+  <input type="hidden" name="jumlah_kelas_Azka" value="{{ jumlah_kelas_Azka }}">
+  <input type="hidden" name="jumlah_siswa_Azka" value="{{ jumlah_siswa_Azka }}">
+
+  {% for i in range(jumlah_kelas_Azka) %}
+    <div class="kelas">
+      <h3>Kelas {{ i+1 }}</h3>
+      {% for j in range(jumlah_siswa_Azka) %}
+        <label>Nama Siswa {{ j+1 }}:</label>
+        <input type="text" name="Azkanama_{{i}}_{{j}}" required>
+        <label>Nilai:</label>
+        <input type="number" name="Azkanilai_{{i}}_{{j}}" min="0" max="100" required>
+      {% endfor %}
+    </div>
+  {% endfor %}
+  <button type="submit">Tampilkan Nilai</button>
+</form>
+{% endif %}
+
+{% if page == 'hasil_Azka' %}
+  <h3>Daftar Nilai dan Rata-rata per Kelas</h3>
+  {% for kelas, daftar in data_kelas_Azka.items() %}
+    <div class="kelas">
+      <h4>{{ kelas }}</h4>
+      <table>
+        <tr><th>Nama</th><th>Nilai</th></tr>
+        {% for Azkanama, Azkanilai in daftar %}
+        <tr>
+          <td>{{ Azkanama }}</td>
+          <td>{{ Azkanilai }}</td>
+        </tr>
+        {% endfor %}
+        <tr>
+          <td><b>Rata-rata</b></td>
+          <td><b>{{ "%.2f"|format(rata_per_kelas_Azka[kelas]) }}</b></td>
+        </tr>
+      </table>
+    </div>
+  {% endfor %}
+  <br>
+  <a href="/">Kembali ke Awal</a>
+{% endif %}
+
+</body>
+</html>
